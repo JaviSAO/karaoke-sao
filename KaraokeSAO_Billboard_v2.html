@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karaoke SAO — Billboard Musical</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#0a1628;
+  min-height:100vh;padding:30px 16px;
+  font-family:'Source Sans 3',sans-serif;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 60px,
+    rgba(255,255,255,0.015) 60px,rgba(255,255,255,0.015) 61px);
+}
+.billboard{
+  width:100%;max-width:900px;margin:0 auto;
+  background:#0d1f3c;
+  border:1px solid #1e3a5f;
+  box-shadow:0 0 60px rgba(0,60,140,0.3),0 0 120px rgba(0,0,0,0.8);
+  overflow:hidden;
+}
+
+/* HEADER — mantiene rojo/vino del Billboard original */
+.header{background:linear-gradient(135deg,#6B0F1A 0%,#A4161A 50%,#6B0F1A 100%);position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 80px,
+    rgba(255,255,255,0.03) 80px,rgba(255,255,255,0.03) 81px);}
+.header::after{content:'';position:absolute;bottom:0;left:0;right:0;
+  height:4px;background:linear-gradient(90deg,#FFD700,#FFA500,#FFD700);}
+.header-inner{display:flex;align-items:stretch;position:relative;z-index:1;}
+.header-brand{
+  background:rgba(0,0,0,0.5);padding:20px 22px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-width:140px;border-right:3px solid #FFD700;
+}
+.brand-name{font-family:'Bebas Neue',sans-serif;font-size:46px;color:#FFD700;
+  letter-spacing:3px;line-height:1;text-shadow:0 0 20px rgba(255,215,0,0.4);}
+.brand-sub{font-family:'Oswald',sans-serif;font-size:9px;color:rgba(255,215,0,0.6);
+  letter-spacing:5px;text-transform:uppercase;margin-top:4px;}
+.header-info{padding:20px 22px;flex:1;display:flex;flex-direction:column;justify-content:center;}
+.hot-badge{display:inline-block;background:#FFD700;color:#1B0000;
+  font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:2px;
+  padding:2px 8px;border-radius:2px;margin-bottom:8px;}
+.chart-title{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;
+  letter-spacing:3px;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,0.5);}
+.chart-subtitle{font-family:'Oswald',sans-serif;font-size:11px;
+  color:rgba(255,220,200,0.75);letter-spacing:2px;text-transform:uppercase;margin-top:6px;}
+.header-date{padding:20px 22px;display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-end;text-align:right;
+  border-left:1px solid rgba(255,255,255,0.1);}
+.date-label{font-family:'Oswald',sans-serif;font-size:9px;
+  color:rgba(255,200,150,0.5);letter-spacing:3px;text-transform:uppercase;}
+.date-value{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#FFD700;
+  letter-spacing:2px;line-height:1.1;margin-top:2px;text-shadow:0 0 15px rgba(255,215,0,0.4);}
+.date-range{font-size:11px;color:rgba(255,200,150,0.4);margin-top:4px;font-style:italic;}
+
+/* NAV */
+.nav-menu{display:flex;background:#081224;border-bottom:3px solid #FFD700;}
+.nav-btn{
+  flex:1;padding:13px 8px;text-align:center;cursor:pointer;
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:#4a7aaa;background:#0d1f3c;border:none;border-right:1px solid #1a3050;
+  transition:all 0.25s;position:relative;
+}
+.nav-btn:last-child{border-right:none;}
+.nav-btn:hover{background:#152d50;color:#FFD700;}
+.nav-btn.active{
+  background:linear-gradient(180deg,#1a3a6e 0%,#0d2548 100%);
+  color:#FFD700;font-weight:700;
+}
+.nav-btn.active::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;
+  height:3px;background:#FFD700;
+}
+
+/* SECTIONS */
+.section{display:none;}.section.active{display:block;}
+
+/* COL HEADERS */
+.col-headers{
+  display:grid;grid-template-columns:70px 1fr 1fr;
+  background:#0a1a35;border-bottom:2px solid #FFD700;
+}
+.col-headers.two-col{grid-template-columns:70px 1fr;}
+.col-h{
+  font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:3px;
+  text-transform:uppercase;color:#FFD700;padding:11px 14px;
+  border-right:1px solid #1a3050;
+}
+.col-h:first-child{text-align:center;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;}
+tr{border-bottom:1px solid #1a3050;transition:background 0.15s;}
+tr:hover{background:#1a3560!important;}
+tr:nth-child(odd){background:#0f2240;}
+tr:nth-child(even){background:#0d1f3c;}
+
+tr.top1{background:linear-gradient(90deg,#1a3a6e 0%,#0d1f3c 70%)!important;}
+tr.top2{background:linear-gradient(90deg,#162f5a 0%,#0d1f3c 70%)!important;}
+tr.top3{background:linear-gradient(90deg,#122548 0%,#0d1f3c 70%)!important;}
+
+td{padding:11px 14px;vertical-align:middle;}
+
+td.pos{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;
+  color:#2a4a70;text-align:center;width:70px;
+  border-right:1px solid #1a3050;
+}
+tr.top1 td.pos{color:#FFD700;font-size:30px;text-shadow:0 0 12px rgba(255,215,0,0.5);}
+tr.top2 td.pos{color:#C0C0C0;font-size:26px;}
+tr.top3 td.pos{color:#CD7F32;font-size:24px;}
+tr.top10 td.pos{color:#4a7aaa;}
+
+td.artist{
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  color:#f5e6d0;
+  border-right:1px solid #1a3050;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;
+}
+tr.top1 td.artist{font-size:16px;color:#ffffff;}
+tr.top2 td.artist{font-size:15px;color:#fff5e8;}
+tr.top3 td.artist{font-size:14px;color:#ffeedd;}
+
+td.song{
+  font-family:'Source Sans 3',sans-serif;font-size:12px;
+  color:#a0b8d0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px;
+}
+tr.top1 td.song{color:#e8d5b0;font-size:14px;font-weight:600;}
+tr.top2 td.song{color:#d4c4a0;font-size:13px;}
+tr.top3 td.song{color:#c8b890;font-size:13px;}
+
+/* DIVIDER */
+.section-div{
+  background:#081224;border-top:1px solid #1a3050;border-bottom:1px solid #1a3050;
+  padding:7px 14px 7px 70px;display:flex;align-items:center;gap:12px;
+}
+.div-line{flex:1;height:1px;background:linear-gradient(90deg,#1e3a5f,transparent);}
+.div-label{font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:4px;color:#1e3a5f;text-transform:uppercase;}
+
+/* FOOTER */
+.footer{
+  background:#081224;border-top:3px solid #FFD700;
+  padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.footer-left{font-size:11px;color:#a0bcd8;font-style:italic;}
+.footer-right{
+  font-family:'Bebas Neue',sans-serif;font-size:18px;color:#FFD700;
+  letter-spacing:3px;text-shadow:0 0 10px rgba(255,215,0,0.3);
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .header-date{display:none;}
+  .chart-title{font-size:22px;}
+  td.artist,td.song{max-width:120px;font-size:11px;}
+  .col-headers{grid-template-columns:52px 1fr 1fr;}
+  td.pos{width:52px;font-size:15px;padding:8px 4px;}
+  td{padding:9px 8px;}
+  .nav-btn{font-size:10px;letter-spacing:1px;padding:11px 4px;}
+}
+</style>
+</head>
+<body>
+<div class="billboard">
+
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-name">BILL<br>BOARD</div>
+        <div class="brand-sub">Hot Charts</div>
+      </div>
+      <div class="header-info">
+        <div><span class="hot-badge">✦ KARAOKE SAO ✦</span></div>
+        <div class="chart-title">MI CHART MUSICAL PERSONAL</div>
+        <div class="chart-subtitle">11 años de historial &nbsp;·&nbsp; 28,820 reproducciones &nbsp;·&nbsp; Google Takeout</div>
+      </div>
+      <div class="header-date">
+        <div class="date-label">Período</div>
+        <div class="date-value">2015<br>2026</div>
+        <div class="date-range">ago 2015 – mar 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-menu">
+    <button class="nav-btn active" onclick="showSection('s200',this)">✦ Top 200 Canciones</button>
+    <button class="nav-btn" onclick="showSection('skar',this)">✦ Top Karaokes</button>
+    <button class="nav-btn" onclick="showSection('sart',this)">✦ Top Artistas</button>
+  </div>
+
+  <div class="section active" id="s200">
+    <div class="col-headers">
+      <div class="col-h">◈ Ranking</div>
+      <div class="col-h">◈ Artista</div>
+      <div class="col-h">◈ Canción</div>
+    </div>
+    <table>
+<tr class="top1"><td class="pos">🥇 #1</td><td class="artist">Varios</td><td class="song">Las Mañanitas Version Corta Con Alejandro Fernandez</td></tr>
+<tr class="top2"><td class="pos">🥈 #2</td><td class="artist">Belanova</td><td class="song">Rosa Pastel</td></tr>
+<tr class="top3"><td class="pos">🥉 #3</td><td class="artist">Yuridia, Angela Aguilar</td><td class="song">Qué Agonía</td></tr>
+<tr class="top10"><td class="pos">#4</td><td class="artist">Grupo Mijez</td><td class="song">El Llanto De Los Luceros</td></tr>
+<tr class="top10"><td class="pos">#5</td><td class="artist">Lady Gaga, Bruno Mars</td><td class="song">Die With A Smile</td></tr>
+<tr class="top10"><td class="pos">#6</td><td class="artist">Dld</td><td class="song">Mi Vida</td></tr>
+<tr class="top10"><td class="pos">#7</td><td class="artist">Dua Lipa</td><td class="song">Be The One</td></tr>
+<tr class="top10"><td class="pos">#8</td><td class="artist">Intocable</td><td class="song">Fuerte No Soy</td></tr>
+<tr class="top10"><td class="pos">#9</td><td class="artist">Julión Álvarez Y Su Norteño Banda</td><td class="song">Regalo De Dios</td></tr>
+<tr class="top10"><td class="pos">#10</td><td class="artist">Rocío Dúrcal</td><td class="song">La Gata Bajo La Lluvia</td></tr>
+<tr class=""><td class="pos">#11</td><td class="artist">Grupo Firme</td><td class="song">Ya Superame</td></tr>
+<tr class=""><td class="pos">#12</td><td class="artist">Grupo Firme</td><td class="song">El Beneficio De La Duda</td></tr>
+<tr class=""><td class="pos">#13</td><td class="artist">Los Ángeles Azules</td><td class="song">Nunca Es Suficiente Ft. Natalia Lafourcade</td></tr>
+<tr class=""><td class="pos">#14</td><td class="artist">Ilse, Ivonne Y Mimi</td><td class="song">Las Mil Y Una Noches</td></tr>
+<tr class=""><td class="pos">#15</td><td class="artist">Feid, Atl Jacob</td><td class="song">Luna</td></tr>
+</table><div class="section-div"><div class="div-label">Posiciones 16 — 50</div><div class="div-line"></div></div><table>
+<tr class=""><td class="pos">#16</td><td class="artist">Dua Lipa</td><td class="song">'Be The One'</td></tr>
+<tr class=""><td class="pos">#17</td><td class="artist">Varios</td><td class="song">Coldplay & Shakira A Sky Full Of Stars | Live At Global Citizen Festival Hamburg</td></tr>
+<tr class=""><td class="pos">#18</td><td class="artist">The Weeknd</td><td class="song">Save Your Tears</td></tr>
+<tr class=""><td class="pos">#19</td><td class="artist">Varios</td><td class="song">Me Hace Daño Verte, Fresto Music</td></tr>
+<tr class=""><td class="pos">#20</td><td class="artist">Raymix, Grupo Quintanna</td><td class="song">El Final De Nuestra Historia</td></tr>
+<tr class=""><td class="pos">#21</td><td class="artist">Journey</td><td class="song">Don'T Stop Believin'</td></tr>
+<tr class=""><td class="pos">#22</td><td class="artist">Maluma</td><td class="song">Hawái</td></tr>
+<tr class=""><td class="pos">#23</td><td class="artist">Sebastián Yatra</td><td class="song">Tacones Rojos</td></tr>
+<tr class=""><td class="pos">#24</td><td class="artist">Varios</td><td class="song">La Muñequita Fea Grupo Los Tepoz</td></tr>
+<tr class=""><td class="pos">#25</td><td class="artist">The Outfield</td><td class="song">Your Love</td></tr>
+<tr class=""><td class="pos">#26</td><td class="artist">Visionv</td><td class="song">Lonely</td></tr>
+<tr class=""><td class="pos">#27</td><td class="artist">Elton John, Dua Lipa</td><td class="song">Cold Heart</td></tr>
+<tr class=""><td class="pos">#28</td><td class="artist">Calvin Harris, Dua Lipa</td><td class="song">One Kiss</td></tr>
+<tr class=""><td class="pos">#29</td><td class="artist">Miley Cyrus</td><td class="song">Flowers</td></tr>
+<tr class=""><td class="pos">#30</td><td class="artist">Grupo Frontera X Bad Bunny</td><td class="song">Un X100To</td></tr>
+<tr class=""><td class="pos">#31</td><td class="artist">Emmanuel, Mijares</td><td class="song">Toda La Vida</td></tr>
+<tr class=""><td class="pos">#32</td><td class="artist">La Quinta Estación</td><td class="song">El Sol No Regresa</td></tr>
+<tr class=""><td class="pos">#33</td><td class="artist">Carin León</td><td class="song">Primera Cita</td></tr>
+<tr class=""><td class="pos">#34</td><td class="artist">Lagos & Danny Ocean</td><td class="song">Mónaco</td></tr>
+<tr class=""><td class="pos">#35</td><td class="artist">Christian Nodal</td><td class="song">Ya No Somos Ni Seremos</td></tr>
+<tr class=""><td class="pos">#36</td><td class="artist">Lasso</td><td class="song">Ojos Marrones  Parte 1</td></tr>
+<tr class=""><td class="pos">#37</td><td class="artist">La Arrolladora Banda El Limón De René Camacho</td><td class="song">Mi Segunda Vida</td></tr>
+<tr class=""><td class="pos">#38</td><td class="artist">Yiyo Sarante</td><td class="song">CorazòN De Acero</td></tr>
+<tr class=""><td class="pos">#39</td><td class="artist">Depeche Mode</td><td class="song">Enjoy The Silence</td></tr>
+<tr class=""><td class="pos">#40</td><td class="artist">Keane</td><td class="song">Everybody'S Changing</td></tr>
+<tr class=""><td class="pos">#41</td><td class="artist">Lady Antebellum</td><td class="song">Need You Now</td></tr>
+<tr class=""><td class="pos">#42</td><td class="artist">Prefiero Ser Su Amante</td><td class="song">María José</td></tr>
+<tr class=""><td class="pos">#43</td><td class="artist">Jenni Rivera</td><td class="song">No Llega El Olvido</td></tr>
+<tr class=""><td class="pos">#44</td><td class="artist">Soda Stereo</td><td class="song">En La Ciudad De La Furia</td></tr>
+<tr class=""><td class="pos">#45</td><td class="artist">Julión Álvarez Y Su Norteño Banda</td><td class="song">Rey Sin Reina</td></tr>
+<tr class=""><td class="pos">#46</td><td class="artist">Grupo Firme</td><td class="song">Carin Leon  - El Toxico</td></tr>
+<tr class=""><td class="pos">#47</td><td class="artist">Varios</td><td class="song">Total Rock En Tu Idioma</td></tr>
+<tr class=""><td class="pos">#48</td><td class="artist">Karol G</td><td class="song">Si Antes Te Hubiera Conocido</td></tr>
+<tr class=""><td class="pos">#49</td><td class="artist">Grupo Frontera X Grupo Firme</td><td class="song">El Amor De Su Vida</td></tr>
+<tr class=""><td class="pos">#50</td><td class="artist">A-Ha</td><td class="song">Take On Me</td></tr>
+</table><div class="section-div"><div class="div-label">Posiciones 51 — 100</div><div class="div-line"></div></div><table>
+<tr class=""><td class="pos">#51</td><td class="artist">Grupo Frontera</td><td class="song">No Se Va</td></tr>
+<tr class=""><td class="pos">#52</td><td class="artist">Yuridia</td><td class="song">Sin Llorar</td></tr>
+<tr class=""><td class="pos">#53</td><td class="artist">Él</td><td class="song">José José</td></tr>
+<tr class=""><td class="pos">#54</td><td class="artist">Luis Miguel</td><td class="song">Ahora Te Puedes Marchar  | Cantoyo</td></tr>
+<tr class=""><td class="pos">#55</td><td class="artist">Grupo Firme</td><td class="song">Lenin Ramírez - En Tu Perra Vida</td></tr>
+<tr class=""><td class="pos">#56</td><td class="artist">Tears For Fears</td><td class="song">Everybody Wants To Rule The World | Live Performance | Siriusxm</td></tr>
+<tr class=""><td class="pos">#57</td><td class="artist">La Arrolladora Banda El Limón</td><td class="song">El Final De Nuestra Historia</td></tr>
+<tr class=""><td class="pos">#58</td><td class="artist">Los Acosta</td><td class="song">Como Una Novela</td></tr>
+<tr class=""><td class="pos">#59</td><td class="artist">The 1975</td><td class="song">Somebody Else</td></tr>
+<tr class=""><td class="pos">#60</td><td class="artist">Él Ángel Del Amor</td><td class="song">Los Tepoz | Limpia</td></tr>
+<tr class=""><td class="pos">#61</td><td class="artist">La Muñequita Fea</td><td class="song">Grupo Los Tepoz - Cumbia Sonidera 2018 - 2019 - Bonita Chica Sonidera</td></tr>
+<tr class=""><td class="pos">#62</td><td class="artist">Dua Lipa</td><td class="song">Cold Heart  | Capital</td></tr>
+<tr class=""><td class="pos">#63</td><td class="artist">Karol G</td><td class="song">200 Copas</td></tr>
+<tr class=""><td class="pos">#64</td><td class="artist">Oh Sherrie</td><td class="song">Journey Tribute Band - Cover By Rubicon Live Tribute</td></tr>
+<tr class=""><td class="pos">#65</td><td class="artist">Rbd</td><td class="song">Sálvame</td></tr>
+<tr class=""><td class="pos">#66</td><td class="artist">La Casetera</td><td class="song">Tributo A Aleks Syntek  Desde La Arena Monterrey</td></tr>
+<tr class=""><td class="pos">#67</td><td class="artist">Gustavo Cerati</td><td class="song">Lago En El Cielo</td></tr>
+<tr class=""><td class="pos">#68</td><td class="artist">Matias Santanero</td><td class="song">La Sonora Dinamita Mix</td></tr>
+<tr class=""><td class="pos">#69</td><td class="artist">Luis Angel "El Flaco", Grupo Firme</td><td class="song">Hasta La Miel Amarga</td></tr>
+<tr class=""><td class="pos">#70</td><td class="artist">Luz María</td><td class="song">Mi Fracaso</td></tr>
+<tr class=""><td class="pos">#71</td><td class="artist">Marca Mp</td><td class="song">Ya Acabó</td></tr>
+<tr class=""><td class="pos">#72</td><td class="artist">Varios</td><td class="song">Mátalas Alejandro Fernández</td></tr>
+<tr class=""><td class="pos">#73</td><td class="artist">Keane</td><td class="song">Somewhere Only We Know</td></tr>
+<tr class=""><td class="pos">#74</td><td class="artist">Alfredo Olivas</td><td class="song">El Precio De La Soledad</td></tr>
+<tr class=""><td class="pos">#75</td><td class="artist">Xavi, Manuel Turizo</td><td class="song">En Privado</td></tr>
+<tr class=""><td class="pos">#76</td><td class="artist">Cardenales De Nuevo León</td><td class="song">Belleza De Cantina</td></tr>
+<tr class=""><td class="pos">#77</td><td class="artist">La Sonora Dinamita</td><td class="song">Qué Bello Ft. Kika Edgar</td></tr>
+<tr class=""><td class="pos">#78</td><td class="artist">Julión Álvarez Y Su Norteño Banda</td><td class="song">Lo Tienes Todo</td></tr>
+<tr class=""><td class="pos">#79</td><td class="artist">Banda Los Recoditos</td><td class="song">Mi Último Deseo</td></tr>
+<tr class=""><td class="pos">#80</td><td class="artist">Alfredo Olivas</td><td class="song">El Paciente</td></tr>
+<tr class=""><td class="pos">#81</td><td class="artist">Calibre 50</td><td class="song">Si Te Pudiera Mentir</td></tr>
+<tr class=""><td class="pos">#82</td><td class="artist">Bobby Pulido</td><td class="song">Desvelado</td></tr>
+<tr class=""><td class="pos">#83</td><td class="artist">Belinda, Diana Bovio</td><td class="song">El Me Mintió, Mentiras, Mentiras  |/Lyrics</td></tr>
+<tr class=""><td class="pos">#84</td><td class="artist">La Casetera</td><td class="song">Mentiras Medley</td></tr>
+<tr class=""><td class="pos">#85</td><td class="artist">Varios</td><td class="song">Laura Pausini  Entre Tu Y Mil Mares Brian Mart Classic Remix</td></tr>
+<tr class=""><td class="pos">#86</td><td class="artist">Harry Styles</td><td class="song">Sign Of The Times</td></tr>
+<tr class=""><td class="pos">#87</td><td class="artist">Ana Gabriel</td><td class="song">Simplemente Amigos</td></tr>
+<tr class=""><td class="pos">#88</td><td class="artist">Sonido Aplausos Y Gritos Del Publico</td><td class="song">Sound Applause And Shouts Of The Public</td></tr>
+<tr class=""><td class="pos">#89</td><td class="artist">Varios</td><td class="song">Shop At Temu</td></tr>
+<tr class=""><td class="pos">#90</td><td class="artist">Danny Ocean</td><td class="song">Me Rehúso</td></tr>
+<tr class=""><td class="pos">#91</td><td class="artist">Faithfully</td><td class="song">Rubicon Live Tribute</td></tr>
+<tr class=""><td class="pos">#92</td><td class="artist">La Arrolladora Banda El Limón</td><td class="song">El Ruido De Tus Zapatos</td></tr>
+<tr class=""><td class="pos">#93</td><td class="artist">Flans</td><td class="song">Las Mil Y Una Noches</td></tr>
+<tr class=""><td class="pos">#94</td><td class="artist">Pancho Barraza</td><td class="song">Mi Enemigo El Amor</td></tr>
+<tr class=""><td class="pos">#95</td><td class="artist">Rauw Alejandro</td><td class="song">Tú Con Él</td></tr>
+<tr class=""><td class="pos">#96</td><td class="artist">Alejandro Fernández</td><td class="song">No</td></tr>
+<tr class=""><td class="pos">#97</td><td class="artist">Banda Ms</td><td class="song">El Color De Tus Ojos</td></tr>
+<tr class=""><td class="pos">#98</td><td class="artist">La Arrolladora Banda El Limón De René Camacho</td><td class="song">Ya Es Muy Tarde</td></tr>
+<tr class=""><td class="pos">#99</td><td class="artist">Juan Gabriel</td><td class="song">Hasta Que Te Conocí</td></tr>
+<tr class=""><td class="pos">#100</td><td class="artist">Lo Moon</td><td class="song">Bonny</td></tr>
+</table><div class="section-div"><div class="div-label">Posiciones 101 — 200</div><div class="div-line"></div></div><table>
+<tr class=""><td class="pos">#101</td><td class="artist">Varios</td><td class="song">Fondo Fondo</td></tr>
+<tr class=""><td class="pos">#102</td><td class="artist">Los Ángeles Azules, Belinda, Lalo Ebratt</td><td class="song">Amor A Primera Vista Ft. Horacio Palencia</td></tr>
+<tr class=""><td class="pos">#103</td><td class="artist">Laura Pausini</td><td class="song">Entre Tù Y Mil Mares With Melendi</td></tr>
+<tr class=""><td class="pos">#104</td><td class="artist">Vicente Fernández</td><td class="song">A Mi Manera</td></tr>
+<tr class=""><td class="pos">#105</td><td class="artist">Valentín Elizalde</td><td class="song">Vete Ya</td></tr>
+<tr class=""><td class="pos">#106</td><td class="artist">Maluma, Carin Leon</td><td class="song">Según Quién</td></tr>
+<tr class=""><td class="pos">#107</td><td class="artist">Kany García, Carín León</td><td class="song">Te Lo Agradezco</td></tr>
+<tr class=""><td class="pos">#108</td><td class="artist">Jenni Rivera</td><td class="song">La Gran SeñOra</td></tr>
+<tr class=""><td class="pos">#109</td><td class="artist">La Planta</td><td class="song">Caos</td></tr>
+<tr class=""><td class="pos">#110</td><td class="artist">Christian Nodal</td><td class="song">No Te Contaron Mal</td></tr>
+<tr class=""><td class="pos">#111</td><td class="artist">Gloria Trevi</td><td class="song">Con Los Ojos Cerrados</td></tr>
+<tr class=""><td class="pos">#112</td><td class="artist">Varios</td><td class="song">"Es El Amor" Grupo Kachimba</td></tr>
+<tr class=""><td class="pos">#113</td><td class="artist">Adolescent'S Orquesta</td><td class="song">Virgen</td></tr>
+<tr class=""><td class="pos">#114</td><td class="artist">Varios</td><td class="song">Dr. Psiquiatra ★ Gloria Trevi</td></tr>
+<tr class=""><td class="pos">#115</td><td class="artist">Matisse, Carin Leon</td><td class="song">Como Lo Hice Yo</td></tr>
+<tr class=""><td class="pos">#116</td><td class="artist">Moenia</td><td class="song">Morir Tres Veces</td></tr>
+<tr class=""><td class="pos">#117</td><td class="artist">Banda Los Sebastianes De Saúl Plata</td><td class="song">A Través Del Vaso</td></tr>
+<tr class=""><td class="pos">#118</td><td class="artist">Empire Of The Sun</td><td class="song">We Are The People</td></tr>
+<tr class=""><td class="pos">#119</td><td class="artist">El Derramó Su Amor Por Tí</td><td class="song">Oceano En Vivo 40 Años</td></tr>
+<tr class=""><td class="pos">#120</td><td class="artist">Yng Lvcas & Peso Pluma</td><td class="song">La Bebe</td></tr>
+<tr class=""><td class="pos">#121</td><td class="artist">Los Temerarios</td><td class="song">Sé Que Te Amo</td></tr>
+<tr class=""><td class="pos">#122</td><td class="artist">80S Mix I</td><td class="song">Pop Rock | 🎵 Queen, Baltimora, Rick Astley, Michael Jackson, Pet Shop Boys, Etc</td></tr>
+<tr class=""><td class="pos">#123</td><td class="artist">Varios</td><td class="song">𝑆𝑎́𝑙𝑣𝑎𝑚𝑒. 𝐇𝐞𝐥𝐥 𝐇𝐢𝐩𝐩𝐢𝐞𝐬</td></tr>
+<tr class=""><td class="pos">#124</td><td class="artist">Raymix</td><td class="song">El Paso Del Gigante</td></tr>
+<tr class=""><td class="pos">#125</td><td class="artist">Peso Pluma, Jasiel Nuñez</td><td class="song">Lagunas</td></tr>
+<tr class=""><td class="pos">#126</td><td class="artist">Fuerza Regida, Grupo Frontera</td><td class="song">Coqueta</td></tr>
+<tr class=""><td class="pos">#127</td><td class="artist">Natanael Cano, Gabito Ballesteros</td><td class="song">Perlas Negras</td></tr>
+<tr class=""><td class="pos">#128</td><td class="artist">José José</td><td class="song">Él</td></tr>
+<tr class=""><td class="pos">#129</td><td class="artist">Yo Ya No Vuelvo Contigo</td><td class="song">- Lenin Ramirez Ft. Grupo Firme</td></tr>
+<tr class=""><td class="pos">#130</td><td class="artist">Caifanes</td><td class="song">Viento</td></tr>
+<tr class=""><td class="pos">#131</td><td class="artist">Bad Bunny</td><td class="song">Dtmf</td></tr>
+<tr class=""><td class="pos">#132</td><td class="artist">Juan Gabriel</td><td class="song">El Noa Noa</td></tr>
+<tr class=""><td class="pos">#133</td><td class="artist">Bon Jovi</td><td class="song">"Livin' On A Prayer" | 2018 Induction</td></tr>
+<tr class=""><td class="pos">#134</td><td class="artist">Modjo</td><td class="song">Lady</td></tr>
+<tr class=""><td class="pos">#135</td><td class="artist">Shakira</td><td class="song">Soltera</td></tr>
+<tr class=""><td class="pos">#136</td><td class="artist">Natanael Cano</td><td class="song">O Me Voy O Te Vas</td></tr>
+<tr class=""><td class="pos">#137</td><td class="artist">Carin Leon</td><td class="song">Tú</td></tr>
+<tr class=""><td class="pos">#138</td><td class="artist">Marshmello, Manuel Turizo</td><td class="song">El Merengue</td></tr>
+<tr class=""><td class="pos">#139</td><td class="artist">Timbiriche</td><td class="song">Con Todos Menos Conmigo</td></tr>
+<tr class=""><td class="pos">#140</td><td class="artist">#Dld #Mivida                                                                 Dld</td><td class="song">Mi Vida</td></tr>
+<tr class=""><td class="pos">#141</td><td class="artist">Payaso De Rodeo</td><td class="song">Caballo Dorado  || Letra</td></tr>
+<tr class=""><td class="pos">#142</td><td class="artist">Varios</td><td class="song">Las Manos Quietas</td></tr>
+<tr class=""><td class="pos">#143</td><td class="artist">Ellie Goulding</td><td class="song">Burn</td></tr>
+<tr class=""><td class="pos">#144</td><td class="artist">Sasha, Benny Y Erik</td><td class="song">Pa' Mover El Esqueleto  Ft. Jay De La Cueva</td></tr>
+<tr class=""><td class="pos">#145</td><td class="artist">Varios</td><td class="song">Temu'S Big Game Ad Encore Tv Commercial 2024</td></tr>
+<tr class=""><td class="pos">#146</td><td class="artist">Guns N' Roses</td><td class="song">November Rain</td></tr>
+<tr class=""><td class="pos">#147</td><td class="artist">Grupo Firme</td><td class="song">El Amor No Fue Pa' Mí</td></tr>
+<tr class=""><td class="pos">#148</td><td class="artist">El Mimoso</td><td class="song">Desde La Playa  - Grupo Firme - El Flaco- El Yaki - Codiciado</td></tr>
+<tr class=""><td class="pos">#149</td><td class="artist">Raymix, Juanes</td><td class="song">Oye Mujer</td></tr>
+<tr class=""><td class="pos">#150</td><td class="artist">Luis Miguel</td><td class="song">Culpable O No  ♡</td></tr>
+<tr class=""><td class="pos">#151</td><td class="artist">Bad Bunny</td><td class="song">Baile Inolvidable</td></tr>
+<tr class=""><td class="pos">#152</td><td class="artist">Piel De Azúcar</td><td class="song">José José</td></tr>
+<tr class=""><td class="pos">#153</td><td class="artist">Joan Sebastian</td><td class="song">Tatuajes</td></tr>
+<tr class=""><td class="pos">#154</td><td class="artist">Grupo Frontera, Grupo Firme</td><td class="song">El Amor De Su Vida</td></tr>
+<tr class=""><td class="pos">#155</td><td class="artist">Intocable</td><td class="song">Y Todo Para Qué</td></tr>
+<tr class=""><td class="pos">#156</td><td class="artist">El Cigarrillo</td><td class="song">Ana Gabriel</td></tr>
+<tr class=""><td class="pos">#157</td><td class="artist">Super Lamas, Raymix</td><td class="song">Todo Lo Encuentro En Ti</td></tr>
+<tr class=""><td class="pos">#158</td><td class="artist">Raymix</td><td class="song">Oye Mujer</td></tr>
+<tr class=""><td class="pos">#159</td><td class="artist">Dua Lipa</td><td class="song">Training Season</td></tr>
+<tr class=""><td class="pos">#160</td><td class="artist">Grupo Ensamble X Raymix</td><td class="song">Tus Jefes No Me Quieren</td></tr>
+<tr class=""><td class="pos">#161</td><td class="artist">Los Tigres Del Norte</td><td class="song">La Mesa Del Rincón</td></tr>
+<tr class=""><td class="pos">#162</td><td class="artist">George Michael</td><td class="song">Careless Whisper</td></tr>
+<tr class=""><td class="pos">#163</td><td class="artist">Panteón Rococó</td><td class="song">Arréglame El Alma  Ft. Maria Barracuda</td></tr>
+<tr class=""><td class="pos">#164</td><td class="artist">Helloween</td><td class="song">Forever And One</td></tr>
+<tr class=""><td class="pos">#165</td><td class="artist">Varios</td><td class="song">Prometiste</td></tr>
+<tr class=""><td class="pos">#166</td><td class="artist">Seré</td><td class="song">José José</td></tr>
+<tr class=""><td class="pos">#167</td><td class="artist">Oscar Maydon X Fuerza Regida</td><td class="song">Tu Boda</td></tr>
+<tr class=""><td class="pos">#168</td><td class="artist">Varios</td><td class="song">Aprovecha Envío Gratis En Miles De Productos</td></tr>
+<tr class=""><td class="pos">#169</td><td class="artist">El Mimoso</td><td class="song">En Esta Vida No Se Pudo</td></tr>
+<tr class=""><td class="pos">#170</td><td class="artist">Varios</td><td class="song">Retroclasicos 80S & 90S 🔊📽️Videomix 📽️Curepi Dj</td></tr>
+<tr class=""><td class="pos">#171</td><td class="artist">Calibre 50</td><td class="song">A La Antigüita</td></tr>
+<tr class=""><td class="pos">#172</td><td class="artist">Banda El Recodo</td><td class="song">La Mejor De Todas .</td></tr>
+<tr class=""><td class="pos">#173</td><td class="artist">Open Arms</td><td class="song">Journey Tribute Band - Cover By Rubicon Live Tribute</td></tr>
+<tr class=""><td class="pos">#174</td><td class="artist">Tu Con El</td><td class="song">Frankie Ruiz</td></tr>
+<tr class=""><td class="pos">#175</td><td class="artist">Mátalas</td><td class="song">Alejandro Fernández</td></tr>
+<tr class=""><td class="pos">#176</td><td class="artist">Soda Stereo</td><td class="song">Persiana Americana</td></tr>
+<tr class=""><td class="pos">#177</td><td class="artist">Karol G</td><td class="song">Si Antes Te Hubiera Conocido | Coke Studio</td></tr>
+<tr class=""><td class="pos">#178</td><td class="artist">Los Socios Del Ritmo, Alexander Acha</td><td class="song">Llorar</td></tr>
+<tr class=""><td class="pos">#179</td><td class="artist">Varios</td><td class="song">Corazon De Acero / Yiyo Sarante / Letra</td></tr>
+<tr class=""><td class="pos">#180</td><td class="artist">La Arrolladora Banda El Limón De René Camacho</td><td class="song">Tu Historia Fue Conmigo</td></tr>
+<tr class=""><td class="pos">#181</td><td class="artist">Enrique Iglesias, Nicole Scherzinger</td><td class="song">Heartbeat</td></tr>
+<tr class=""><td class="pos">#182</td><td class="artist">Mariana Treviño</td><td class="song">Pobre Secretaria</td></tr>
+<tr class=""><td class="pos">#183</td><td class="artist">Héroes Del Silencio</td><td class="song">Entre Dos Tierras</td></tr>
+<tr class=""><td class="pos">#184</td><td class="artist">La Arrolladora Banda El Limón De René Camacho</td><td class="song">El Final De Nuestra Historia</td></tr>
+<tr class=""><td class="pos">#185</td><td class="artist">Shakira</td><td class="song">Las De La Intuición</td></tr>
+<tr class=""><td class="pos">#186</td><td class="artist">Maluma</td><td class="song">Sobrio</td></tr>
+<tr class=""><td class="pos">#187</td><td class="artist">A La Antigüita</td><td class="song">Calibre 50</td></tr>
+<tr class=""><td class="pos">#188</td><td class="artist">María José</td><td class="song">Lo Que Tenías Conmigo</td></tr>
+<tr class=""><td class="pos">#189</td><td class="artist">Carin Leon</td><td class="song">Primera Cita</td></tr>
+<tr class=""><td class="pos">#190</td><td class="artist">Yuridia, Ángela Aguilar</td><td class="song">Qué Agonía</td></tr>
+<tr class=""><td class="pos">#191</td><td class="artist">Duelo</td><td class="song">Malabares</td></tr>
+<tr class=""><td class="pos">#192</td><td class="artist">Gera Mx, Christian Nodal</td><td class="song">Botella Tras Botella</td></tr>
+<tr class=""><td class="pos">#193</td><td class="artist">Dua Lipa</td><td class="song">'Hotter Than Hell'</td></tr>
+<tr class=""><td class="pos">#194</td><td class="artist">Tú Con El</td><td class="song">David Zahan</td></tr>
+<tr class=""><td class="pos">#195</td><td class="artist">Varios</td><td class="song">Ya Vas Carnal</td></tr>
+<tr class=""><td class="pos">#196</td><td class="artist">Juan Gabriel</td><td class="song">Abrázame Muy Fuerte</td></tr>
+<tr class=""><td class="pos">#197</td><td class="artist">Kany Garcia, Carin Leon</td><td class="song">Te Lo Agradezco</td></tr>
+<tr class=""><td class="pos">#198</td><td class="artist">Foreigner</td><td class="song">Waiting For A Girl Like You</td></tr>
+<tr class=""><td class="pos">#199</td><td class="artist">José María Napoleón</td><td class="song">Lo Que No Fue No Será/Mientras Llueve/Y Para Qué</td></tr>
+<tr class=""><td class="pos">#200</td><td class="artist">Vicente Fernández</td><td class="song">La Diferencia</td></tr>
+</table>
+  </div>
+
+  <div class="section" id="skar">
+    <div class="col-headers">
+      <div class="col-h">◈ Ranking</div>
+      <div class="col-h">◈ Artista</div>
+      <div class="col-h">◈ Canción</div>
+    </div>
+    <table>
+<tr class="top1"><td class="pos">🥇 #1</td><td class="artist">José José</td><td class="song">El Triste</td></tr>
+<tr class="top2"><td class="pos">🥈 #2</td><td class="artist">Alejandro Fernandez</td><td class="song">Matalas</td></tr>
+<tr class="top3"><td class="pos">🥉 #3</td><td class="artist">Varios</td><td class="song">Chalupa</td></tr>
+<tr class="top10"><td class="pos">#4</td><td class="artist">Intocable</td><td class="song">Fuerte No Soy</td></tr>
+<tr class="top10"><td class="pos">#5</td><td class="artist">Dld</td><td class="song">Mi Vida</td></tr>
+<tr class="top10"><td class="pos">#6</td><td class="artist">Alejandro Fernández</td><td class="song">No</td></tr>
+<tr class="top10"><td class="pos">#7</td><td class="artist">Jose Jose</td><td class="song">Amnesia</td></tr>
+<tr class="top10"><td class="pos">#8</td><td class="artist">Varios</td><td class="song">Vicente Fernandez Aca Entre Nos Karaoke</td></tr>
+<tr class="top10"><td class="pos">#9</td><td class="artist">Yo Ya No Vuelvo Contigo  Grupo Firme</td><td class="song">Lenin Ramirez</td></tr>
+<tr class="top10"><td class="pos">#10</td><td class="artist">Banda Ms</td><td class="song">El Color De Tus Ojos</td></tr>
+<tr class=""><td class="pos">#11</td><td class="artist">Varios</td><td class="song">El Sol No Regresa  La 5ª Estacion)</td></tr>
+<tr class=""><td class="pos">#12</td><td class="artist">Joan Sebastian</td><td class="song">Tatuajes</td></tr>
+<tr class=""><td class="pos">#13</td><td class="artist">Joan Sebastian</td><td class="song">Eso Y Más</td></tr>
+<tr class=""><td class="pos">#14</td><td class="artist">Varios</td><td class="song">Diseñame  Joan Sebastian)</td></tr>
+<tr class=""><td class="pos">#15</td><td class="artist">Gloria Trevi</td><td class="song">Con Los Ojos Cerrados</td></tr>
+</table><div class="section-div"><div class="div-label">Posiciones 16 — 100</div><div class="div-line"></div></div><table>
+<tr class=""><td class="pos">#16</td><td class="artist">Varios</td><td class="song">Karaoke  Sere  Jose Jose</td></tr>
+<tr class=""><td class="pos">#17</td><td class="artist">Varios</td><td class="song">Lucho 2</td></tr>
+<tr class=""><td class="pos">#18</td><td class="artist">Colgando En Tus Manos</td><td class="song">Carlos Baute & Marta Sánchez |  | Karafun</td></tr>
+<tr class=""><td class="pos">#19</td><td class="artist">La Sonora Tropicana</td><td class="song">Qué Bello</td></tr>
+<tr class=""><td class="pos">#20</td><td class="artist">Jose Jose</td><td class="song">Vamos A Darnos Tiempo</td></tr>
+<tr class=""><td class="pos">#21</td><td class="artist">Belanova</td><td class="song">Rosa Pastel</td></tr>
+<tr class=""><td class="pos">#22</td><td class="artist">Varios</td><td class="song">Karaoke</td></tr>
+<tr class=""><td class="pos">#23</td><td class="artist">Joan Sebastian</td><td class="song">Secreto De Amor</td></tr>
+<tr class=""><td class="pos">#24</td><td class="artist">Varios</td><td class="song">Pop La Planta   Kaos Karaoke</td></tr>
+<tr class=""><td class="pos">#25</td><td class="artist">Varios</td><td class="song">Los Cadetes De Linares -No Hay Novedad</td></tr>
+<tr class=""><td class="pos">#26</td><td class="artist">Si Me Tenias</td><td class="song">Mijares</td></tr>
+<tr class=""><td class="pos">#27</td><td class="artist">Bobby Pulido</td><td class="song">Desvelado</td></tr>
+<tr class=""><td class="pos">#28</td><td class="artist">Rocio Durcal</td><td class="song">La Gata Bajo La Lluvia</td></tr>
+<tr class=""><td class="pos">#29</td><td class="artist">Alberto Vazquez Y Joan Sebastian</td><td class="song">Maracas  Dc</td></tr>
+<tr class=""><td class="pos">#30</td><td class="artist">Vicente Fernández</td><td class="song">Mujeres Divinas</td></tr>
+<tr class=""><td class="pos">#31</td><td class="artist">Ana Gabriel</td><td class="song">El Cigarrillo</td></tr>
+<tr class=""><td class="pos">#32</td><td class="artist">Heroes Del Silencio</td><td class="song">La Chispa Adecuada  - Karaoke</td></tr>
+<tr class=""><td class="pos">#33</td><td class="artist">Varios</td><td class="song">Him  José Jose´Karaoke Ritchie´S</td></tr>
+<tr class=""><td class="pos">#34</td><td class="artist">Varios</td><td class="song">Mr. Lucho</td></tr>
+<tr class=""><td class="pos">#35</td><td class="artist">Gloria Trevi</td><td class="song">El Recuento De Los Daños</td></tr>
+<tr class=""><td class="pos">#36</td><td class="artist">El Amor De Su Vida  Grupo Frontera</td><td class="song">Grupo Firme</td></tr>
+<tr class=""><td class="pos">#37</td><td class="artist">La Bandononona Clave Nueva</td><td class="song">Ya No Vives En Mí</td></tr>
+<tr class=""><td class="pos">#38</td><td class="artist">Vicente Fernandez</td><td class="song">Millon De Primaveras</td></tr>
+<tr class=""><td class="pos">#39</td><td class="artist">Selena</td><td class="song">Como La Flor</td></tr>
+<tr class=""><td class="pos">#40</td><td class="artist">En Tu Perra Vida  Letra</td><td class="song">Grupo Firme - Lenin Ramírez #Karaokefans</td></tr>
+<tr class=""><td class="pos">#41</td><td class="artist">Selena</td><td class="song">Si Una Vez</td></tr>
+<tr class=""><td class="pos">#42</td><td class="artist">Ya Superame -Karaoke</td><td class="song">Grupo Firme</td></tr>
+<tr class=""><td class="pos">#43</td><td class="artist">Jose Jose</td><td class="song">Preso</td></tr>
+<tr class=""><td class="pos">#44</td><td class="artist">Lola Beltrán</td><td class="song">Paloma Negra</td></tr>
+<tr class=""><td class="pos">#45</td><td class="artist">Belinda & Moderatto</td><td class="song">Muriendo Lento</td></tr>
+<tr class=""><td class="pos">#46</td><td class="artist">Varios</td><td class="song">Piel De Azucar   Jose Jose Karaoke</td></tr>
+<tr class=""><td class="pos">#47</td><td class="artist">Joan Sebastian & Alberto Vasquez</td><td class="song">Maracas</td></tr>
+<tr class=""><td class="pos">#48</td><td class="artist">Banda Ms</td><td class="song">Por Este Amor</td></tr>
+<tr class=""><td class="pos">#49</td><td class="artist">Juan Gabriel</td><td class="song">Por Que Me Haces Llorar</td></tr>
+<tr class=""><td class="pos">#50</td><td class="artist">Alejandro Fernández</td><td class="song">Nube Viajera</td></tr>
+<tr class=""><td class="pos">#51</td><td class="artist">Napoleon</td><td class="song">Vive</td></tr>
+<tr class=""><td class="pos">#52</td><td class="artist">Pedro Fernández</td><td class="song">Yo El Aventurero</td></tr>
+<tr class=""><td class="pos">#53</td><td class="artist">La Arrolladora</td><td class="song">El Final De Nuestra Historia</td></tr>
+<tr class=""><td class="pos">#54</td><td class="artist">Varios</td><td class="song">Primera Cita  Carin León</td></tr>
+<tr class=""><td class="pos">#55</td><td class="artist">Enrique Bunbury</td><td class="song">Aunque No Sea Contigo</td></tr>
+<tr class=""><td class="pos">#56</td><td class="artist">Gloria Trevi</td><td class="song">Dr. Psiquiatra</td></tr>
+<tr class=""><td class="pos">#57</td><td class="artist">Banda Ms</td><td class="song">Mi Mayor Anhelo</td></tr>
+<tr class=""><td class="pos">#58</td><td class="artist">Pedro Infante</td><td class="song">Cien Años</td></tr>
+<tr class=""><td class="pos">#59</td><td class="artist">Marc Anthony</td><td class="song">Y Como Es El</td></tr>
+<tr class=""><td class="pos">#60</td><td class="artist">José José</td><td class="song">Lo Que Un Día Fue No Será</td></tr>
+<tr class=""><td class="pos">#61</td><td class="artist">Luis Miguel</td><td class="song">Ahora Te Puedes Marchar</td></tr>
+<tr class=""><td class="pos">#62</td><td class="artist">Karaoke</td><td class="song">Hoy Tengo Ganas De Ti - Alejandro Fernandez Y Christina Aguilera</td></tr>
+<tr class=""><td class="pos">#63</td><td class="artist">Vicente Fernandez</td><td class="song">La Ley Del Monte</td></tr>
+<tr class=""><td class="pos">#64</td><td class="artist">La Quinta Estacion</td><td class="song">El Sol No Regresa</td></tr>
+<tr class=""><td class="pos">#65</td><td class="artist">Amanda Miguel</td><td class="song">El Me Mintio</td></tr>
+<tr class=""><td class="pos">#66</td><td class="artist">Roberto Carlos</td><td class="song">Cama Y Mesa</td></tr>
+<tr class=""><td class="pos">#67</td><td class="artist">Yuridia</td><td class="song">Amigos No, Por Favor</td></tr>
+<tr class=""><td class="pos">#68</td><td class="artist">Maldita Vecindad</td><td class="song">Kumbala</td></tr>
+<tr class=""><td class="pos">#69</td><td class="artist">Alejandra Guzmán</td><td class="song">Hacer El Amor Con Otro</td></tr>
+<tr class=""><td class="pos">#70</td><td class="artist">José Alfredo Jiménez</td><td class="song">Caminos De Guanajuato</td></tr>
+<tr class=""><td class="pos">#71</td><td class="artist">Varios</td><td class="song">Chelo Que Sacrificio Karaoke</td></tr>
+<tr class=""><td class="pos">#72</td><td class="artist">Varios</td><td class="song">Christian Nodal Adiós Amor Karaoke</td></tr>
+<tr class=""><td class="pos">#73</td><td class="artist">Karaoke Vicente Fernandez</td><td class="song">No Me Se Rajar</td></tr>
+<tr class=""><td class="pos">#74</td><td class="artist">Lo Que Tenías Conmigo</td><td class="song">María José</td></tr>
+<tr class=""><td class="pos">#75</td><td class="artist">Vicente Fernandez</td><td class="song">Estos Celos</td></tr>
+<tr class=""><td class="pos">#76</td><td class="artist">Juan Gabriel</td><td class="song">El Noa Noa</td></tr>
+<tr class=""><td class="pos">#77</td><td class="artist">Yuri</td><td class="song">De Que Te Vale Fingir</td></tr>
+<tr class=""><td class="pos">#78</td><td class="artist">Varios</td><td class="song">La Gran Señora Karaoke Al Estilo De Jenni Rivera</td></tr>
+<tr class=""><td class="pos">#79</td><td class="artist">Varios</td><td class="song">En Donde Esta Tu Amor  Virlan Garcia</td></tr>
+<tr class=""><td class="pos">#80</td><td class="artist">José José</td><td class="song">Almohada</td></tr>
+<tr class=""><td class="pos">#81</td><td class="artist">Lola Beltran</td><td class="song">Por Un Amor</td></tr>
+<tr class=""><td class="pos">#82</td><td class="artist">La Carencia</td><td class="song">Panteon Rococo - Karaoke</td></tr>
+<tr class=""><td class="pos">#83</td><td class="artist">Jenni Rivera</td><td class="song">A Cambio De Qué</td></tr>
+<tr class=""><td class="pos">#84</td><td class="artist">Varios</td><td class="song">A Través Del Vaso  Grupo Arranke</td></tr>
+<tr class=""><td class="pos">#85</td><td class="artist">Beatriz Adriana</td><td class="song">La Basurita</td></tr>
+<tr class=""><td class="pos">#86</td><td class="artist">Banda El Recodo</td><td class="song">Aca Entre Nos</td></tr>
+<tr class=""><td class="pos">#87</td><td class="artist">Los Dos Carnales</td><td class="song">La Pregunta Del Millón Karaoke Demo</td></tr>
+<tr class=""><td class="pos">#88</td><td class="artist">La Union</td><td class="song">Lobo Hombre En Paris</td></tr>
+<tr class=""><td class="pos">#89</td><td class="artist">Varios</td><td class="song">Karaoke   Hermoso Cariño  Vicente Fernandez</td></tr>
+<tr class=""><td class="pos">#90</td><td class="artist">Varios</td><td class="song">No Alejandro Fernandez Karaoke</td></tr>
+<tr class=""><td class="pos">#91</td><td class="artist">Varios</td><td class="song">Yuri   Detras De Mi Ventana   Karaoke</td></tr>
+<tr class=""><td class="pos">#92</td><td class="artist">Varios</td><td class="song">Karaoke Sabor A Chocolate</td></tr>
+<tr class=""><td class="pos">#93</td><td class="artist">Maria José</td><td class="song">Prefiero Ser Su Amante</td></tr>
+<tr class=""><td class="pos">#94</td><td class="artist">José José</td><td class="song">Amar Y Querer</td></tr>
+<tr class=""><td class="pos">#95</td><td class="artist">Yuridia & Angela  Aguilar</td><td class="song">Que Agonia Letra</td></tr>
+<tr class=""><td class="pos">#96</td><td class="artist">Yuridia</td><td class="song">Ya Te Olvide</td></tr>
+<tr class=""><td class="pos">#97</td><td class="artist">Bésame Mucho</td><td class="song">Luis Miguel |  | Karafun</td></tr>
+<tr class=""><td class="pos">#98</td><td class="artist">Ángela Aguilar</td><td class="song">La Llorona</td></tr>
+<tr class=""><td class="pos">#99</td><td class="artist">Selena</td><td class="song">No Me Queda Más</td></tr>
+<tr class=""><td class="pos">#100</td><td class="artist">Karaoke</td><td class="song">Muriendo Lento - Belinda Ft  Moderatto</td></tr>
+</table>
+  </div>
+
+  <div class="section" id="sart">
+    <div class="col-headers two-col">
+      <div class="col-h">◈ Ranking</div>
+      <div class="col-h">◈ Artista</div>
+    </div>
+    <table>
+<tr class="top1"><td class="pos">🥇 #1</td><td class="artist" colspan="2">Grupo Firme</td></tr>
+<tr class="top2"><td class="pos">🥈 #2</td><td class="artist" colspan="2">Dua Lipa</td></tr>
+<tr class="top3"><td class="pos">🥉 #3</td><td class="artist" colspan="2">Julión Álvarez Y Su Norteño Banda</td></tr>
+<tr class="top10"><td class="pos">#4</td><td class="artist" colspan="2">La Arrolladora Banda El Limón De René Camacho</td></tr>
+<tr class="top10"><td class="pos">#5</td><td class="artist" colspan="2">Belanova</td></tr>
+<tr class="top10"><td class="pos">#6</td><td class="artist" colspan="2">Intocable</td></tr>
+<tr class="top10"><td class="pos">#7</td><td class="artist" colspan="2">Karol G</td></tr>
+<tr class="top10"><td class="pos">#8</td><td class="artist" colspan="2">Yuridia, Angela Aguilar</td></tr>
+<tr class="top10"><td class="pos">#9</td><td class="artist" colspan="2">Grupo Mijez</td></tr>
+<tr class="top10"><td class="pos">#10</td><td class="artist" colspan="2">Lady Gaga, Bruno Mars</td></tr>
+<tr class=""><td class="pos">#11</td><td class="artist" colspan="2">Dld</td></tr>
+<tr class=""><td class="pos">#12</td><td class="artist" colspan="2">Rocío Dúrcal</td></tr>
+<tr class=""><td class="pos">#13</td><td class="artist" colspan="2">Maluma</td></tr>
+<tr class=""><td class="pos">#14</td><td class="artist" colspan="2">Keane</td></tr>
+<tr class=""><td class="pos">#15</td><td class="artist" colspan="2">Juan Gabriel</td></tr>
+<tr class=""><td class="pos">#16</td><td class="artist" colspan="2">Christian Nodal</td></tr>
+<tr class=""><td class="pos">#17</td><td class="artist" colspan="2">Los Ángeles Azules</td></tr>
+<tr class=""><td class="pos">#18</td><td class="artist" colspan="2">Ilse, Ivonne Y Mimi</td></tr>
+<tr class=""><td class="pos">#19</td><td class="artist" colspan="2">Jenni Rivera</td></tr>
+<tr class=""><td class="pos">#20</td><td class="artist" colspan="2">Feid, Atl Jacob</td></tr>
+<tr class=""><td class="pos">#21</td><td class="artist" colspan="2">La Arrolladora Banda El Limón</td></tr>
+<tr class=""><td class="pos">#22</td><td class="artist" colspan="2">La Casetera</td></tr>
+<tr class=""><td class="pos">#23</td><td class="artist" colspan="2">Alfredo Olivas</td></tr>
+<tr class=""><td class="pos">#24</td><td class="artist" colspan="2">The Weeknd</td></tr>
+<tr class=""><td class="pos">#25</td><td class="artist" colspan="2">Soda Stereo</td></tr>
+<tr class=""><td class="pos">#26</td><td class="artist" colspan="2">Luis Miguel</td></tr>
+<tr class=""><td class="pos">#27</td><td class="artist" colspan="2">Raymix, Grupo Quintanna</td></tr>
+<tr class=""><td class="pos">#28</td><td class="artist" colspan="2">Journey</td></tr>
+<tr class=""><td class="pos">#29</td><td class="artist" colspan="2">Sebastián Yatra</td></tr>
+<tr class=""><td class="pos">#30</td><td class="artist" colspan="2">Calibre 50</td></tr>
+<tr class=""><td class="pos">#31</td><td class="artist" colspan="2">The Outfield</td></tr>
+<tr class=""><td class="pos">#32</td><td class="artist" colspan="2">Visionv</td></tr>
+<tr class=""><td class="pos">#33</td><td class="artist" colspan="2">Elton John, Dua Lipa</td></tr>
+<tr class=""><td class="pos">#34</td><td class="artist" colspan="2">Vicente Fernández</td></tr>
+<tr class=""><td class="pos">#35</td><td class="artist" colspan="2">Raymix</td></tr>
+<tr class=""><td class="pos">#36</td><td class="artist" colspan="2">Calvin Harris, Dua Lipa</td></tr>
+<tr class=""><td class="pos">#37</td><td class="artist" colspan="2">Miley Cyrus</td></tr>
+<tr class=""><td class="pos">#38</td><td class="artist" colspan="2">Grupo Frontera X Bad Bunny</td></tr>
+<tr class=""><td class="pos">#39</td><td class="artist" colspan="2">Bad Bunny</td></tr>
+<tr class=""><td class="pos">#40</td><td class="artist" colspan="2">El Mimoso</td></tr>
+<tr class=""><td class="pos">#41</td><td class="artist" colspan="2">Emmanuel, Mijares</td></tr>
+<tr class=""><td class="pos">#42</td><td class="artist" colspan="2">La Quinta Estación</td></tr>
+<tr class=""><td class="pos">#43</td><td class="artist" colspan="2">Carin León</td></tr>
+<tr class=""><td class="pos">#44</td><td class="artist" colspan="2">Lagos & Danny Ocean</td></tr>
+<tr class=""><td class="pos">#45</td><td class="artist" colspan="2">Lasso</td></tr>
+<tr class=""><td class="pos">#46</td><td class="artist" colspan="2">Shakira</td></tr>
+<tr class=""><td class="pos">#47</td><td class="artist" colspan="2">Carin Leon</td></tr>
+<tr class=""><td class="pos">#48</td><td class="artist" colspan="2">Yiyo Sarante</td></tr>
+<tr class=""><td class="pos">#49</td><td class="artist" colspan="2">Depeche Mode</td></tr>
+<tr class=""><td class="pos">#50</td><td class="artist" colspan="2">Lady Antebellum</td></tr>
+</table>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">Basado en 28,820 reproducciones reales &nbsp;·&nbsp; Google Takeout &nbsp;·&nbsp; ago 2015 – mar 2026</div>
+    <div class="footer-right">✦ KARAOKE SAO ✦</div>
+  </div>
+
+</div>
+<script>
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
